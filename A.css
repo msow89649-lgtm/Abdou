@@ -1,0 +1,477 @@
+
+/* CONFIGURATION GENERALE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f0e7;
+    color: #30271f;
+    line-height: 1.6;
+}
+
+/* MENU */
+header {
+    background: #29231e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d5ad72;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d5ad72;
+}
+
+/* ACCUEIL */
+.hero {
+    min-height: 600px;
+    background:
+    linear-gradient(rgba(30,23,17,0.65), rgba(30,23,17,0.65)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content p:first-child {
+    color: #e4bd82;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #c49a60;
+    color: #211a14;
+    padding: 14px 28px;
+    margin-top: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #f0d2a4;
+    transform: translateY(-4px);
+}
+
+/* SECTIONS */
+section:not(.hero) {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+    color: #6d4c2e;
+}
+
+/* SERVICES */
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.service {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.service:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.service h3 {
+    color: #a77a43;
+    margin-bottom: 12px;
+}
+
+/* GALERIE */
+.galerie-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.photo {
+    background: white;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.photo img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+.photo:hover img {
+    transform: scale(1.08);
+}
+
+.photo h3 {
+    padding: 18px;
+    color: #6d4c2e;
+}
+
+/* A PROPOS */
+#apropos {
+    background: #e9dfcf;
+}
+
+/* CONTACT */
+#contact {
+    background: #e9dfcf;
+}
+
+#contact .btn {
+    margin-bottom: 10px;
+}
+
+/* PIED DE PAGE */
+footer {
+    background: #29231e;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* RESPONSIVE TELEPHONE */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .galerie-container {
+        grid-template-columns: 1fr;
+    }
+
+    section:not(.hero) {
+        padding: 55px 6%;
+    }
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BOUTON WHATSAPP FLOTTANT */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25D366;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+    background: #1da851;
+}
+
+.whatsapp-float img {
+    width: 30px;
+    height: 30px;
+}
+
+@media (max-width: 600px) {
+    .whatsapp-float {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* FORMULAIRE DE DEVIS */
+#devis {
+    background: #f5f0e7;
+}
+
+#devisForm {
+    max-width: 650px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#devisForm input,
+#devisForm select,
+#devisForm textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d6c5ad;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+#devisForm input:focus,
+#devisForm select:focus,
+#devisForm textarea:focus {
+    border-color: #a77a43;
+}
+
+#devisForm textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#devisForm button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ALIGNEMENT DES BOUTONS */
+#devisForm button,
+#contact .btn {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    margin: 20px auto;
+    text-align: center;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* CONTACT */
+#contact .btn {
+    background-color: #c49a60;
+    color: #29231e;
+}
+
+/* ENVOYER MA DEMANDE */
+#devisForm button {
+    background-color: #c49a60;
+    color: #29231e;
+    cursor: pointer;
+}
+
+/* EFFET AU SURVOL */
+#devisForm button:hover,
+#contact .btn:hover {
+    background-color: #29231e;
+    color: white;
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+/* ADAPTATION TELEPHONE ET TABLETTE */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 15px;
+        overflow-x: hidden;
+    }
+
+    /* MENU */
+    header {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    /* ACCUEIL */
+    .hero {
+        min-height: 450px;
+        padding: 40px 20px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    /* TITRES */
+    section h2 {
+        font-size: 26px;
+    }
+
+    section:not(.hero) {
+        padding: 45px 18px;
+    }
+
+    /* SERVICES */
+    .services-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service {
+        padding: 25px 15px;
+    }
+
+    /* GALERIE */
+    .galerie-container {
+        grid-template-columns: 1fr;
+    }
+
+    .photo img {
+        height: 230px;
+    }
+
+    /* FORMULAIRE */
+    #devisForm {
+        width: 100%;
+    }
+
+    #devisForm input,
+    #devisForm select,
+    #devisForm textarea {
+        font-size: 16px;
+        padding: 14px;
+    }
+
+    #devisForm button,
+    #contact .btn {
+        width: 100%;
+        max-width: 320px;
+        margin: 15px auto;
+    }
+
+    /* WHATSAPP */
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 14px;
+    }
+
+    .whatsapp-float img {
+        width: 25px;
+        height: 25px;
+    }
+
+    footer {
+        padding: 25px 15px;
+        font-size: 13px;
+    }
+}
+
+/* PETITS TELEPHONES */
+@media screen and (max-width: 380px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
